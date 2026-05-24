@@ -1,0 +1,26 @@
+
+
+# Gradle
+.gradle/
+build/
+
+# IDEs
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+logs/
+*.log
+
+# Local DB/Config (if applicable)
+app/src/main/java/ticket/booking/localDb/*.json
