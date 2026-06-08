@@ -22,81 +22,85 @@ public class App {
         System.out.println("Running Train Booking System");
         Scanner scanner = new Scanner(System.in);
         int option = 0;
-        UserBookingService userBookingService;
+
+//        UserBookingService userBookingService;
 
         try {
-            userBookingService = new UserBookingService();
+            System.out.println("Initializing User Booking Service...");
+            UserBookingService userBookingService = new UserBookingService();
+
+
+            while (option != 7) {
+                System.out.println("1. Sign Up");
+                System.out.println("2. Login");
+                System.out.println("3. Fetch Booking");
+                System.out.println("4. Search Train ");
+                System.out.println("5. View Booked Tickets");
+                System.out.println("6. Cancel Ticket");
+                System.out.println("7. Exit");
+                System.out.println("8. Exit");
+
+                option = scanner.nextInt();
+                switch (option) {
+                    case 1:
+                        //SIGN UP
+                        System.out.println("Enter username:");
+                        String username = scanner.next();
+                        System.out.println("Enter password:");
+                        String password = scanner.next();
+                        User userToSignup = new User(username, password, UUID.randomUUID().toString(), new ArrayList<>(), UserServiceUtil.hashPassword(password));
+                        userBookingService.signUp(userToSignup);
+
+                        break;
+
+                    case 2:
+                        // LOGIN
+                        System.out.println("Enter username:");
+                        String loginUsername = scanner.next();
+                        System.out.println("Enter password:");
+                        String loginPassword = scanner.next();
+                        User userToLogin = new User(loginUsername, loginPassword, UUID.randomUUID().toString(), new ArrayList<>(), UserServiceUtil.hashPassword(loginPassword));
+
+                        try {
+                            userBookingService = new UserBookingService(userToLogin);
+
+                        } catch (IOException ex) {
+                            System.out.println(ex.toString());
+                            return;
+                        }
+                        break;
+
+                    case 3:
+                        // Fetch Booking
+                        userBookingService.fetchBookings();
+                        break;
+                    case 4:
+                        // book ticket
+
+                        System.out.println(" Type of source station");
+                        String source = scanner.next();
+                        System.out.println(" Type of destination station");
+                        String destination = scanner.next();
+                        List<Train> trains = userBookingService.getTrains(source, destination);
+
+
+                        break;
+                    case 5:
+                        // view booked tickets
+                        break;
+                    case 6:
+                        // cancel ticket
+                        break;
+                    case 7:
+                        System.out.println("Exiting the system...");
+                        break;
+                    default:
+                        System.out.println("Invalid option, please try again.");
+                }
+            }
         } catch (IOException ex) {
             System.out.println(ex.toString());
             return;
-        }
-        while (option != 7) {
-            System.out.println("1. Sign Up");
-            System.out.println("2. Login");
-            System.out.println("3. Fetch Booking");
-            System.out.println("4. Search Train ");
-            System.out.println("5. View Booked Tickets");
-            System.out.println("6. Cancel Ticket");
-            System.out.println("7. Exit");
-
-            option = scanner.nextInt();
-            switch (option) {
-                case 1:
-                    //SIGN UP
-                    System.out.println("Enter username:");
-                    String username = scanner.next();
-                    System.out.println("Enter password:");
-                    String password = scanner.next();
-                    User userToSignup = new User(username, password, UUID.randomUUID().toString(), new ArrayList<>(), UserServiceUtil.hashPassword(password));
-                    userBookingService.signUp(userToSignup);
-
-                    break;
-
-                case 2:
-                    // LOGIN
-                    System.out.println("Enter username:");
-                    String loginUsername = scanner.next();
-                    System.out.println("Enter password:");
-                    String loginPassword = scanner.next();
-                    User userToLogin = new User(loginUsername, loginPassword, UUID.randomUUID().toString(),
-                            new ArrayList<>(), UserServiceUtil.hashPassword(loginPassword));
-
-                    try {
-                        userBookingService = new UserBookingService(userToLogin);
-
-                    } catch (IOException ex) {
-                        System.out.println(ex.toString());
-                        return;
-                    }
-                    break;
-
-                case 3:
-                    // Fetch Booking
-                    userBookingService.fetchBookings();
-                    break;
-                case 4:
-                    // book ticket
-
-                    System.out.println(" Type of source station");
-                    String source = scanner.next();
-                    System.out.println(" Type of destination station");
-                    String destination = scanner.next();
-                    List<Train> trains = userBookingService.getTrains(source, destination);
-
-
-                    break;
-                case 5:
-                    // view booked tickets
-                    break;
-                case 6:
-                    // cancel ticket
-                    break;
-                case 7:
-                    System.out.println("Exiting the system...");
-                    break;
-                default:
-                    System.out.println("Invalid option, please try again.");
-            }
         }
     }
 }

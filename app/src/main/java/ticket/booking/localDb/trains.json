@@ -1,0 +1,110 @@
+[
+  {
+    "train_id": "bacs",
+    "train_no": 12345,
+    "source": "bangalore",
+    "destination": "delhi",
+    "seats": [
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0]
+    ],
+    "station_times": {
+      "bangalore": "13:50:00",
+      "jaipur": "13:50:00",
+      "delhi": "13:50:00"
+    },
+    "stations": [
+      "bangalore",
+      "jaipur",
+      "delhi"
+    ]
+  },
+  {
+    "train_id": "newcs",
+    "train_no": 12345,
+    "source": "bangalore",
+    "destination": "delhi",
+    "seats": [
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0]
+    ],
+    "station_times": {
+      "bangalore": "13:50:00",
+      "jaipur": "13:50:00",
+      "delhi": "13:50:00"
+    },
+    "stations": [
+      "bangalore",
+      "jaipur",
+      "delhi"
+    ]
+  },
+  {
+    "train_id": "chennai-kolkata-express",
+    "train_no": 67890,
+    "source": "chennai",
+    "destination": "kolkata",
+    "seats": [
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0]
+    ],
+    "station_times": {
+      "chennai": "06:00:00",
+      "bhubaneswar": "14:30:00",
+      "kolkata": "22:00:00"
+    },
+    "stations": [
+      "chennai",
+      "bhubaneswar",
+      "kolkata"
+    ]
+  },
+  {
+    "train_id": "hyderabad-bengaluru-superfast",
+    "train_no": 54321,
+    "source": "hyderabad",
+    "destination": "bangalore",
+    "seats": [
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0]
+    ],
+    "station_times": {
+      "hyderabad": "20:00:00",
+      "bangalore": "08:00:00"
+    },
+    "stations": [
+      "hyderabad",
+      "bangalore"
+    ]
+  },
+  {
+    "train_id": "delhi-chennai-rajdhani",
+    "train_no": 11111,
+    "source": "delhi",
+    "destination": "chennai",
+    "seats": [
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0],
+      [0,0,0,0,0,0]
+    ],
+    "station_times": {
+      "delhi": "17:00:00",
+      "nagpur": "02:30:00",
+      "chennai": "12:00:00"
+    },
+    "stations": [
+      "delhi",
+      "nagpur",
+      "chennai"
+    ]
+  }
+]

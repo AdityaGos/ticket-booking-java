@@ -18,6 +18,7 @@ public class UserBookingService {
     private static final ObjectMapper objectMapper = new ObjectMapper();
     // final because it is a constant , and we don't want to change it
     private static final String USER_FILE_PATH = "app/src/main/java/ticket/booking/localDb/users.json";
+    private static final String USER_FILE_PATH1 = "app/src/main/java/ticket/booking/localDb/userTest.json";
     private User user;
     // static because no one can change the path
     // this userList will store the local user.json
@@ -28,6 +29,7 @@ public class UserBookingService {
 
         // deserialization of user data from json file to java object
         this.user = user1;
+        System.out.println("Loaded user: " + this.user);
         loadUserFromFile();
     }
 
@@ -38,10 +40,12 @@ public class UserBookingService {
 
     }
 
-    public List<User> loadUserFromFile() throws IOException {
+    public void loadUserFromFile() throws IOException {
         File users = new File(USER_FILE_PATH);
-        return objectMapper.readValue(users, new TypeReference<List<User>>() {
+        System.out.println("calling --loadUserFromFile ");
+        userList = objectMapper.readValue(users, new TypeReference<List<User>>() {
         });
+        System.out.println("Loaded users: " + userList);
     }
 
     public Boolean loginUser() {
@@ -54,7 +58,7 @@ public class UserBookingService {
 
     public void saveUserListToFile() throws IOException {
 
-        File userFile = new File(USER_FILE_PATH);
+        File userFile = new File(USER_FILE_PATH1);
 
         // serialization of user data from java object to json file
         objectMapper.writeValue(userFile, userList);
@@ -62,8 +66,10 @@ public class UserBookingService {
 
     public Boolean signUp(User user) {
         try {
+//            this.user = user;
             userList.add(user);
             saveUserListToFile();
+            System.out.println(userList);
             return Boolean.TRUE;
 
 

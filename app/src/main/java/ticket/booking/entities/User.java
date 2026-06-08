@@ -1,18 +1,25 @@
 package ticket.booking.entities;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.List;
 
 public class User {
 
     // private because no one can access it directly from outside the class,
     // we will provide getter and setter methods to access these variables
+    @JsonProperty("name")
     private String name;
+    @JsonProperty("password")
     private String password;
+    @JsonProperty("hashed_password")
     private String hashPassword;
+    @JsonProperty("tickets_booked")
     private List<Ticket> ticketsBooked;
+    @JsonProperty("user_id")
     private String userId;
-    
-    public User(String name, String password, String userId , List<Ticket> ticketsBooked,String hashPassword) {
+
+    public User(String name, String password, String userId, List<Ticket> ticketsBooked, String hashPassword) {
         this.name = name;
         this.password = password;
         this.hashPassword = hashPassword;
@@ -27,54 +34,58 @@ public class User {
         return name;
     }
 
-    public List<Ticket> getTicketsBooked() {
-        return ticketsBooked;
-    }
-    
-    public String getPassword() {
-        return password;
-    }
-    
-    public String getHashPassword() {
-        return hashPassword;
-    }
-    
-    public String getUserId() {
-        return userId;
-    }
-    
     // Setters
     public void setName(String name) {
         this.name = name;
     }
-    
-    public void setPassword(String password) {
-        this.password = password;
+
+    public List<Ticket> getTicketsBooked() {
+        return ticketsBooked;
     }
-    
-    public void setHashPassword(String hashPassword) {
-        this.hashPassword = hashPassword;
-    }
-    
+
     public void setTicketsBooked(List<Ticket> ticketsBooked) {
         this.ticketsBooked = ticketsBooked;
     }
-    
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getHashPassword() {
+        return hashPassword;
+    }
+
+    public void setHashPassword(String hashPassword) {
+        this.hashPassword = hashPassword;
+    }
+
+    public String getUserId() {
+        return userId;
+    }
+
     public void setUserId(String userId) {
         this.userId = userId;
     }
 
-    public void printTickets()
-    {
+    public void printTickets() {
         for (Ticket ticket : ticketsBooked) {
-            System.out.println(ticket.getTicketInfo());
+//            System.out.println(ticket.getTicketInfo());
         }
     }
-    @Override
+
+
     public String toString() {
         return "User{" +
                 "name='" + name + '\'' +
+                ", password='" + password + '\'' +
+                ", hashPassword='" + hashPassword + '\'' +
                 ", userId='" + userId + '\'' +
+                ", ticketsBooked=" + ticketsBooked +
                 '}';
     }
 }
+
