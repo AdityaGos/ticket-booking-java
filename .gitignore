@@ -21,6 +21,6 @@ Thumbs.db
 # Logs
 logs/
 *.log
-
+*.md
 # Local DB/Config (if applicable)
-app/src/main/java/ticket/booking/localDb/*.json
+#app/src/main/java/ticket/booking/localDb/*.json

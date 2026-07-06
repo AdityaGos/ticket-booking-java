@@ -27,7 +27,9 @@ public class User {
         this.userId = userId;
     }
 
+
     public User() {
+
     }
 
     public String getName() {
@@ -72,19 +74,22 @@ public class User {
     }
 
     public void printTickets() {
-        for (Ticket ticket : ticketsBooked) {
-//            System.out.println(ticket.getTicketInfo());
+        if (!ticketsBooked.isEmpty()) {
+            for (Ticket ticket : ticketsBooked) {
+                System.out.println(ticket.getTicketInfo());
+            }
+        } else {
+            System.out.println("No tickets booked yet.");
         }
     }
 
 
     public String toString() {
-        return "User{" +
-                "name='" + name + '\'' +
-                ", password='" + password + '\'' +
-                ", hashPassword='" + hashPassword + '\'' +
-                ", userId='" + userId + '\'' +
-                ", ticketsBooked=" + ticketsBooked +
+        return "name:'" + name + '\'' +
+                ", password:'" + password + '\'' +
+                ", hashPassword:'" + hashPassword + '\'' +
+                ", userId:'" + userId + '\'' +
+                ", ticketsBooked:" + ticketsBooked +
                 '}';
     }
 }

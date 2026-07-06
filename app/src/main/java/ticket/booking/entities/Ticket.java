@@ -1,5 +1,6 @@
 package ticket.booking.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.Date;
@@ -31,10 +32,10 @@ public class Ticket {
     }
 
     // Getters
-
-//    public String getTicketInfo() {
-//        return String.format("Ticket ID: %s, belong to User ID: %s, Date of Travel: %s, Source: %s, Destination: %s", ticketId, userId, dateOfTravel, source, destination);
-//    }
+    @JsonIgnore
+    public String getTicketInfo() {
+        return String.format("Ticket ID: %s, belong to User ID: %s, Date of Travel: %s, Source: %s, Destination: %s", ticketId, userId, dateOfTravel, source, destination);
+    }
 
     public String getTicketId() {
         return this.ticketId;
